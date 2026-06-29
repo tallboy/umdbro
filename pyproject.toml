@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "umdbro"
+version = "0.1.0"
+description = "u md bro? — strip documents down to clean Markdown for LLM ingestion"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Tommy Ryan" }]
+keywords = ["markdown", "llm", "pdf", "docx", "converter", "tokens", "claude"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Text Processing :: Markup :: Markdown",
+]
+dependencies = [
+    "PyMuPDF>=1.24.2",   # PDF
+    "python-docx>=1.1",  # DOCX
+    "openpyxl>=3.1",     # XLSX
+    "python-pptx>=0.6",  # PPTX
+    "html2text>=2020.1", # HTML
+    "click>=8.1",        # CLI
+    "rich>=13.0",        # output formatting
+]
+
+[project.urls]
+Homepage = "https://github.com/tallboy/umdbro"
+Repository = "https://github.com/tallboy/umdbro"
+
+[project.scripts]
+umdbro = "umdbro.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["umdbro*"]
